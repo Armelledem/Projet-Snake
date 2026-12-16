@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/snake.dir/src/main.cpp.o -o snake 
