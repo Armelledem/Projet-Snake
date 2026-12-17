@@ -1,6 +1,8 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <cstdlib>
+#include <ctime>
 
 #include <terminal_ctrl.hpp>
 #include "structures.cpp"
@@ -68,27 +70,38 @@ bool sur_le_plateau (plateau p, position pos)
     }
 }
 
-bool mouvement_snake (snake& s, plateau const& p)
-{
-    // Efface la queue à l'écran (mêmes décalages que dans init_snake)
-    if (!s.body.empty())
-    {
-        terminal_ctrl::set_cursor_position(s.body[0].x + offset_x, s.body[0].y + offset_y);
-        std::cout << " ";
-    }
-    else
-    {
-        terminal_ctrl::set_cursor_position(s.tete.x + offset_x, s.tete.y + offset_y);
-        std::cout << " ";
-    }
 
-    // Le corps suit la tête
-    if (!s.body.empty())
+position nourriture_aleatoire(plateau const& p, snake const& s)
+{
+    while (true)
     {
-        for (size_t i = 0; i + 1 < s.body.size(); i++)
-            s.body[i] = s.body[i + 1];
-        s.body.back() = s.tete;
+        position f {
+            1 + std::rand() % (p.width - 2),    // x entre 1 et width-2
+            1 + std::rand() % (p.height - 2)    // y entre 1 et height-2
+        };
+
+        bool libre = !(f.x == s.tete.x && f.y == s.tete.y);
+        for (position const& b : s.body)
+        {
+            if (b.x == f.x && b.y == f.y)
+                libre = false;
+        }
+
+        if (libre)
+            return f;
     }
+}
+
+void afficher_nourriture(position n)
+{
+    terminal_ctrl::set_cursor_position(n.x + offset_x, n.y + offset_y);
+    std::cout << "." << std::flush;
+}
+
+
+bool mouvement_snake(snake& s, plateau const& p, position& n)
+{
+    position const ancienne_tete = s.tete;
 
     // Déplace la tête
     if (s.direction == directions::right) s.tete.x += 1;
@@ -96,11 +109,72 @@ bool mouvement_snake (snake& s, plateau const& p)
     if (s.direction == directions::top)   s.tete.y -= 1;
     if (s.direction == directions::down)  s.tete.y += 1;
 
-    // Retourne false si perdu
+    bool const mange = (s.tete.x == n.x && s.tete.y == n.y);
+
+    if (mange)
+    {
+        // Le serpent grandit : la queue reste, le corps gagne une case
+        s.body.push_back(ancienne_tete);
+        s.score += 1;
+
+        // Nouvelle nourriture (après la mise à jour du corps, pour ne pas tomber dessus)
+        n = nourriture_aleatoire(p, s);
+        afficher_nourriture(n);
+    }
+    else
+    {
+        // Efface la queue à l'écran
+        position const queue = s.body.empty() ? ancienne_tete : s.body[0];
+        terminal_ctrl::set_cursor_position(queue.x + offset_x, queue.y + offset_y);
+        std::cout << " ";
+
+        // Le corps suit la tête
+        if (!s.body.empty())
+        {
+            for (size_t i = 0; i + 1 < s.body.size(); i++)
+                s.body[i] = s.body[i + 1];
+            s.body.back() = ancienne_tete;
+        }
+    }
+
     return snake_ne_se_heurte_pas(s, p) && sur_le_plateau(p, s.tete);
 }
 
+
+void changer_direction(snake& s)
+{
+    while (auto key = terminal_ctrl::get_key_non_blocking())
+    {
+        switch (*key)
+        {
+            case terminal_ctrl::KeyCode::KEY_UP:
+                if (s.direction != directions::down)
+                    s.direction = directions::top;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_DOWN:
+                if (s.direction != directions::top)
+                    s.direction = directions::down;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_LEFT:
+                if (s.direction != directions::right)
+                    s.direction = directions::left;
+                break;
+
+            case terminal_ctrl::KeyCode::KEY_RIGHT:
+                if (s.direction != directions::left)
+                    s.direction = directions::right;
+                break;
+
+            default:
+                break;
+        }
+    }
+}
+
 int main() {
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode {};
@@ -112,11 +186,14 @@ int main() {
     bool running {true};
 
     plateau p;
-    p.width = 13;
-    p.height = 8;
+    p.width = 15;
+    p.height = 15;
 
     snake s;
+    init_snake (s);
 
+    position n = nourriture_aleatoire(p, s);
+    afficher_nourriture (n);
 
     // Efface l'écran et replace le curseur en haut à gauche
     terminal_ctrl::clear_screen();
@@ -134,11 +211,14 @@ int main() {
     
     while (running) {
     
-        init_snake(s);
-        if (!mouvement_snake(s, p))
+        init_snake (s);
+        changer_direction(s);
+        if (!mouvement_snake(s, p, n))
             {
                 running = false;
             }
+
+        afficher_nourriture(n);
             
         
 
@@ -150,7 +230,7 @@ int main() {
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
 
     terminal_ctrl::restore_default_attributes();
