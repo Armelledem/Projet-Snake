@@ -548,6 +548,7 @@ CMakeFiles/snake.dir/src/main.cpp.o
 
 CMakeFiles/snake.dir/src/plateau.cpp.o
  /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp
+ /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.hpp
  /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.hpp
  /home/armelle/Documents/GitHub/Projet-Snake/src/position.hpp
  /home/armelle/Documents/GitHub/Projet-Snake/src/snake.hpp

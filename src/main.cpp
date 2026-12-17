@@ -2,7 +2,6 @@
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
-#include <optional>
 #include <thread>
 
 #include <terminal_ctrl.hpp>
@@ -11,21 +10,53 @@
 #include "plateau.hpp"
 #include "jeu.hpp"
 
+#include <iostream>
+#include <limits>
 
+
+
+plateau choisir_plateau()
+{
+    std::cout << "Bienvenue dans le jeu du Snake\n";
+    std::cout << "Choisissez la taille du plateau :\n";
+    std::cout << "1. Petit (15x15)\n";
+    std::cout << "2. Moyen (20x20)\n";
+    std::cout << "3. Grand (30x20)\n";
+
+    int choix = 0;
+    while (choix < 1 || choix > 3)
+    {
+        std::cout << "Votre choix (1, 2 ou 3) : " << std::flush;
+        if (!(std::cin >> choix))
+        {
+            if (std::cin.eof())      // entrée fermée : on évite la boucle infinie
+                return plateau { 15, 15 };
+            std::cin.clear();
+            choix = 0;
+        }
+        // Dans tous les cas, on jette le reste de la ligne (ex. "2abc")
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+
+    switch (choix)
+    {
+        case 1:  return plateau { 15, 15 };
+        case 2:  return plateau { 20, 20 };
+        default: return plateau { 30, 20 };
+    }
+}
 
 
 
 int main()
 {
-    std::srand(static_cast<unsigned>(std::time(nullptr)));
+    std::srand(std::time(nullptr));
+
+    plateau p = choisir_plateau(); 
 
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
-    terminal_ctrl::set_cursor_visibility(false);
-
-    plateau p;
-    p.width = 15;
-    p.height = 15;
+    terminal_ctrl::set_cursor_visibility(false); 
 
     snake s;
     position n = nourriture_aleatoire(p, s);

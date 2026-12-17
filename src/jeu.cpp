@@ -1,10 +1,8 @@
-#include <iostream>
+#include "jeu.hpp"
+#include <cstdlib>
 #include <optional>
 #include <terminal_ctrl.hpp>
-#include "jeu.hpp"
-#include "position.hpp"
-#include "plateau.hpp"
-#include "snake.hpp"
+
 
 void afficher_score(snake const& s, plateau const& p)
 {
@@ -12,7 +10,9 @@ void afficher_score(snake const& s, plateau const& p)
     std::cout << "Score : " << s.score << "   " << std::flush;
 }
 
+    
 bool mouvement_snake(snake& s, plateau const& p, position& n)
+//actualise la nouvelle position du snake et vérifie que le jeu n'est pas perdu
 {
     position const ancienne_tete = s.tete;
 
@@ -43,36 +43,28 @@ bool mouvement_snake(snake& s, plateau const& p, position& n)
             s.body.back() = ancienne_tete;
         }
     }
-
     return snake_ne_se_heurte_pas(s) && sur_le_plateau(p, s.tete);
 }
 
+
 void changer_direction(snake& s, bool& running)
 {
-    // On compare à la direction du début de frame pour interdire le demi-tour
     directions const actuelle = s.direction;
 
     while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() })
     {
         switch (*key)
         {
-            case terminal_ctrl::KeyCode::KEY_ESCAPE:
-                running = false;
-                break;
+            case terminal_ctrl::KeyCode::KEY_ESCAPE: running = false; break;
             case terminal_ctrl::KeyCode::KEY_UP:
-                if (actuelle != directions::down)  s.direction = directions::top;
-                break;
+                if (actuelle != directions::down)  s.direction = directions::top;   break;
             case terminal_ctrl::KeyCode::KEY_DOWN:
-                if (actuelle != directions::top)   s.direction = directions::down;
-                break;
+                if (actuelle != directions::top)   s.direction = directions::down;  break;
             case terminal_ctrl::KeyCode::KEY_LEFT:
-                if (actuelle != directions::right) s.direction = directions::left;
-                break;
+                if (actuelle != directions::right) s.direction = directions::left;  break;
             case terminal_ctrl::KeyCode::KEY_RIGHT:
-                if (actuelle != directions::left)  s.direction = directions::right;
-                break;
-            default:
-                break;
+                if (actuelle != directions::left)  s.direction = directions::right; break;
+            default: break;
         }
     }
 }

@@ -2,6 +2,7 @@
 #include "plateau.hpp"
 #include "position.hpp"
 #include "snake.hpp"
+#include "jeu.hpp"
 
 void init_plateau(plateau const& p)
 {
@@ -48,3 +49,6 @@ position nourriture_aleatoire(plateau const& p, snake const& s)
             return n;
     }
 }
+
+
+

@@ -545,6 +545,7 @@ CMakeFiles/snake.dir/src/main.cpp.o: /home/armelle/Documents/GitHub/Projet-Snake
   /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
 
 CMakeFiles/snake.dir/src/plateau.cpp.o: /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp \
+  /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.hpp \
   /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.hpp \
   /home/armelle/Documents/GitHub/Projet-Snake/src/position.hpp \
   /home/armelle/Documents/GitHub/Projet-Snake/src/snake.hpp \
