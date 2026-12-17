@@ -3,21 +3,21 @@
 
 cmake_minimum_required(VERSION 3.5)
 
-if(EXISTS "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt" AND EXISTS "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitinfo.txt" AND
-  "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt" IS_NEWER_THAN "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitinfo.txt")
+if(EXISTS "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt" AND EXISTS "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitinfo.txt" AND
+  "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt" IS_NEWER_THAN "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitinfo.txt")
   message(STATUS
     "Avoiding repeated git clone, stamp file is up to date: "
-    "'/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt'"
+    "'/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt'"
   )
   return()
 endif()
 
 execute_process(
-  COMMAND ${CMAKE_COMMAND} -E rm -rf "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src"
+  COMMAND ${CMAKE_COMMAND} -E rm -rf "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src"
   RESULT_VARIABLE error_code
 )
 if(error_code)
-  message(FATAL_ERROR "Failed to remove directory: '/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src'")
+  message(FATAL_ERROR "Failed to remove directory: '/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src'")
 endif()
 
 # try the clone 3 times in case there is an odd git clone issue
@@ -27,7 +27,7 @@ while(error_code AND number_of_tries LESS 3)
   execute_process(
     COMMAND "/usr/bin/git"
             clone --no-checkout --config "advice.detachedHead=false" "https://github.com/dsmtE/terminal_ctrl" "terminal_ctrl-src"
-    WORKING_DIRECTORY "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps"
+    WORKING_DIRECTORY "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps"
     RESULT_VARIABLE error_code
   )
   math(EXPR number_of_tries "${number_of_tries} + 1")
@@ -42,7 +42,7 @@ endif()
 execute_process(
   COMMAND "/usr/bin/git"
           checkout "a911d289c86f812f02de5e16b4d39992b1d117cd" --
-  WORKING_DIRECTORY "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src"
+  WORKING_DIRECTORY "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src"
   RESULT_VARIABLE error_code
 )
 if(error_code)
@@ -54,20 +54,20 @@ if(init_submodules)
   execute_process(
     COMMAND "/usr/bin/git" 
             submodule update --recursive --init 
-    WORKING_DIRECTORY "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src"
+    WORKING_DIRECTORY "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src"
     RESULT_VARIABLE error_code
   )
 endif()
 if(error_code)
-  message(FATAL_ERROR "Failed to update submodules in: '/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src'")
+  message(FATAL_ERROR "Failed to update submodules in: '/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src'")
 endif()
 
 # Complete success, update the script-last-run stamp file:
 #
 execute_process(
-  COMMAND ${CMAKE_COMMAND} -E copy "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitinfo.txt" "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt"
+  COMMAND ${CMAKE_COMMAND} -E copy "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitinfo.txt" "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt"
   RESULT_VARIABLE error_code
 )
 if(error_code)
-  message(FATAL_ERROR "Failed to copy script-last-run stamp file: '/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt'")
+  message(FATAL_ERROR "Failed to copy script-last-run stamp file: '/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-subbuild/terminal_ctrl-populate-prefix/src/terminal_ctrl-populate-stamp/terminal_ctrl-populate-gitclone-lastrun.txt'")
 endif()

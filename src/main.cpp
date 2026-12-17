@@ -1,83 +1,68 @@
 #include <chrono>
-#include <iostream>
-#include <thread>
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
+#include <optional>
+#include <thread>
 
 #include <terminal_ctrl.hpp>
 #include "structures.cpp"
 
-void init_snake (snake s)
+
+
+void init_snake(snake const& s)
 {
     terminal_ctrl::set_cursor_position(s.tete.x + offset_x, s.tete.y + offset_y);
     std::cout << "O";
-    for (int i = 0; i < size(s.body); i++)
+    for (position const& b : s.body)
     {
-        terminal_ctrl::set_cursor_position(s.body[i].x + offset_x, s.body[i].y + offset_y);
-        std::cout << "o"; 
+        terminal_ctrl::set_cursor_position(b.x + offset_x, b.y + offset_y);
+        std::cout << "o";
     }
     std::cout << std::flush;
 }
 
-void init_plateau (plateau p)
+void init_plateau(plateau const& p)
 {
-    // ligne du haut
-    for (int i = 0; i < p.width-1; i++)
+    for (int i = 0; i < p.width; i++)
+        std::cout << "#";
+    std::cout << "\n";
+
+    for (int j = 1; j < p.height - 1; j++)
     {
         std::cout << "#";
+        for (int i = 1; i < p.width - 1; i++)
+            std::cout << " ";
+        std::cout << "#\n";
     }
-    std::cout << "#" << std::endl;
 
-    // milieu du plateau
-    for (int j = 1; j < p.height-1; j++)
-        {
-            std::cout << "#";
-            for (int i = 1; i < p.width-1; i++)
-            {
-                std::cout << " ";
-            }
-            std::cout << "#" << std::endl;
-        }
-
-    //ligne du bas
-    for (int i = 0; i < p.width-1; i++)
-        {
-            std::cout << "#";
-        }
-    std::cout << "#" << std::endl;
+    for (int i = 0; i < p.width; i++)
+        std::cout << "#";
+    std::cout << "\n" << std::flush;
 }
 
-
-bool snake_ne_se_heurte_pas (snake s, plateau p)
+bool snake_ne_se_heurte_pas(snake const& s)
 {
-    for (int i {0}; i < size(s.body); i++)
+    for (position const& b : s.body)
     {
-        if ( s.tete.x == s.body[i].x && s.tete.y == s.body[i].y){
+        if (s.tete.x == b.x && s.tete.y == b.y)
             return false;
-        }
     }
     return true;
 }
 
-bool sur_le_plateau (plateau p, position pos)
+bool sur_le_plateau(plateau const& p, position pos)
 {
-    if (pos.x <= 0 || pos.x >= p.width - 1 || pos.y <= 0 || pos.y >= p.height - 1)
-    {
-        return false;
-    }
-    else{
-        return true;
-    }
+    return !(pos.x <= 0 || pos.x >= p.width - 1 || pos.y <= 0 || pos.y >= p.height - 1);
 }
-
 
 position nourriture_aleatoire(plateau const& p, snake const& s)
 {
     while (true)
     {
         position f {
-            1 + std::rand() % (p.width - 2),    // x entre 1 et width-2
-            1 + std::rand() % (p.height - 2)    // y entre 1 et height-2
+            1 + std::rand() % (p.width - 2),
+            1 + std::rand() % (p.height - 2)
         };
 
         bool libre = !(f.x == s.tete.x && f.y == s.tete.y);
@@ -95,15 +80,19 @@ position nourriture_aleatoire(plateau const& p, snake const& s)
 void afficher_nourriture(position n)
 {
     terminal_ctrl::set_cursor_position(n.x + offset_x, n.y + offset_y);
-    std::cout << "." << std::flush;
+    std::cout << "*" << std::flush;
 }
 
+void afficher_score(snake const& s, plateau const& p)
+{
+    terminal_ctrl::set_cursor_position(1, p.height + 2);
+    std::cout << "Score : " << s.score << "   " << std::flush;
+}
 
 bool mouvement_snake(snake& s, plateau const& p, position& n)
 {
     position const ancienne_tete = s.tete;
 
-    // Déplace la tête
     if (s.direction == directions::right) s.tete.x += 1;
     if (s.direction == directions::left)  s.tete.x -= 1;
     if (s.direction == directions::top)   s.tete.y -= 1;
@@ -113,22 +102,17 @@ bool mouvement_snake(snake& s, plateau const& p, position& n)
 
     if (mange)
     {
-        // Le serpent grandit : la queue reste, le corps gagne une case
         s.body.push_back(ancienne_tete);
         s.score += 1;
-
-        // Nouvelle nourriture (après la mise à jour du corps, pour ne pas tomber dessus)
         n = nourriture_aleatoire(p, s);
         afficher_nourriture(n);
     }
     else
     {
-        // Efface la queue à l'écran
         position const queue = s.body.empty() ? ancienne_tete : s.body[0];
         terminal_ctrl::set_cursor_position(queue.x + offset_x, queue.y + offset_y);
         std::cout << " ";
 
-        // Le corps suit la tête
         if (!s.body.empty())
         {
             for (size_t i = 0; i + 1 < s.body.size(); i++)
@@ -137,104 +121,93 @@ bool mouvement_snake(snake& s, plateau const& p, position& n)
         }
     }
 
-    return snake_ne_se_heurte_pas(s, p) && sur_le_plateau(p, s.tete);
+    return snake_ne_se_heurte_pas(s) && sur_le_plateau(p, s.tete);
 }
 
-
-void changer_direction(snake& s)
+void changer_direction(snake& s, bool& running)
 {
-    while (auto key = terminal_ctrl::get_key_non_blocking())
+    // On compare à la direction du début de frame pour interdire le demi-tour
+    directions const actuelle = s.direction;
+
+    while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() })
     {
         switch (*key)
         {
+            case terminal_ctrl::KeyCode::KEY_ESCAPE:
+                running = false;
+                break;
             case terminal_ctrl::KeyCode::KEY_UP:
-                if (s.direction != directions::down)
-                    s.direction = directions::top;
+                if (actuelle != directions::down)  s.direction = directions::top;
                 break;
-
             case terminal_ctrl::KeyCode::KEY_DOWN:
-                if (s.direction != directions::top)
-                    s.direction = directions::down;
+                if (actuelle != directions::top)   s.direction = directions::down;
                 break;
-
             case terminal_ctrl::KeyCode::KEY_LEFT:
-                if (s.direction != directions::right)
-                    s.direction = directions::left;
+                if (actuelle != directions::right) s.direction = directions::left;
                 break;
-
             case terminal_ctrl::KeyCode::KEY_RIGHT:
-                if (s.direction != directions::left)
-                    s.direction = directions::right;
+                if (actuelle != directions::left)  s.direction = directions::right;
                 break;
-
             default:
                 break;
         }
     }
 }
 
-int main() {
+int main()
+{
     std::srand(static_cast<unsigned>(std::time(nullptr)));
-    // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
-    // Ce mode raw est automatiquement désactivé à la fin du programme
+
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
-
-    // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
-
-    bool running {true};
 
     plateau p;
     p.width = 15;
     p.height = 15;
 
     snake s;
-    init_snake (s);
-
     position n = nourriture_aleatoire(p, s);
-    afficher_nourriture (n);
 
-    // Efface l'écran et replace le curseur en haut à gauche
+    // Premier affichage (après le clear_screen)
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
+    init_plateau(p);
+    init_snake(s);
+    afficher_nourriture(n);
+    afficher_score(s, p);
+    terminal_ctrl::set_cursor_position(1, p.height + 3);
+    std::cout << "Fleches pour bouger, Echap pour quitter" << std::flush;
 
-    //std::cout << "Snake template\n";
-    //std::cout << "Appuyez sur Echap pour quitter\n";
-    //std::cout << "Bienvenue dans le jeu du Snake\n";
-    //std::cout << "Choisissez la taille du plateau :\n";
-    //std::cout << "1. Petit (15x15)\n";
-    //std::cout << "2. Moyen (20x20)\n";
-    //std::cout << "3. Grand (30x20)\n";
+    bool running {true};
+    bool perdu {false};
 
-    init_plateau (p);
-    
-    while (running) {
-    
-        init_snake (s);
-        changer_direction(s);
-        if (!mouvement_snake(s, p, n))
+    while (running)
+    {
+        changer_direction(s, running);
+
+        if (running)
+        {
+            if (!mouvement_snake(s, p, n))
             {
+                perdu = true;
                 running = false;
             }
-
-        afficher_nourriture(n);
-            
-        
-
-        // Vide toutes les touches en attente sans bloquer la boucle de jeu
-        while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
-            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
-                running = false;
+            else
+            {
+                init_snake(s);
+                afficher_score(s, p);
             }
         }
 
-        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 
     terminal_ctrl::restore_default_attributes();
-    // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
-    terminal_ctrl::clear_screen();
+
+    // On ne efface pas l'écran, pour que le résultat reste visible
+    terminal_ctrl::set_cursor_position(1, p.height + 5);
+    if (perdu)
+        std::cout << "Game Over ! Score final : " << s.score << std::endl;
 }

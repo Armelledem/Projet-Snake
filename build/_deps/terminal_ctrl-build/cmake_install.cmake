@@ -1,4 +1,4 @@
-# Install script for directory: /home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src
+# Install script for directory: /home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

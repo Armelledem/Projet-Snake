@@ -1,5 +1,5 @@
-/home/armelle/Documents/IMAC/Projet Snake S1/build/CMakeFiles/snake.dir
-/home/armelle/Documents/IMAC/Projet Snake S1/build/CMakeFiles/edit_cache.dir
-/home/armelle/Documents/IMAC/Projet Snake S1/build/CMakeFiles/rebuild_cache.dir
-/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-build/CMakeFiles/edit_cache.dir
-/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-build/CMakeFiles/rebuild_cache.dir
+/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles/snake.dir
+/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles/edit_cache.dir
+/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles/rebuild_cache.dir
+/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-build/CMakeFiles/edit_cache.dir
+/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-build/CMakeFiles/rebuild_cache.dir

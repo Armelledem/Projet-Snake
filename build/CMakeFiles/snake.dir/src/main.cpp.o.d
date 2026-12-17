@@ -1,5 +1,5 @@
 CMakeFiles/snake.dir/src/main.cpp.o: \
- /home/armelle/Documents/IMAC/Projet\ Snake\ S1/src/main.cpp \
+ /home/armelle/Documents/GitHub/Projet-Snake/src/main.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/chrono \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -223,7 +223,7 @@ CMakeFiles/snake.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/this_thread_sleep.h \
  /usr/include/x86_64-linux-gnu/sys/time.h /usr/include/semaphore.h \
  /usr/include/x86_64-linux-gnu/bits/semaphore.h \
- /home/armelle/Documents/IMAC/Projet\ Snake\ S1/build/_deps/terminal_ctrl-src/include/terminal_ctrl/terminal_ctrl.hpp \
+ /home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl/terminal_ctrl.hpp \
  /usr/include/termios.h /usr/include/x86_64-linux-gnu/bits/termios.h \
  /usr/include/x86_64-linux-gnu/bits/termios-struct.h \
  /usr/include/x86_64-linux-gnu/bits/termios-c_cc.h \
@@ -242,4 +242,4 @@ CMakeFiles/snake.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/asm/ioctl.h \
  /usr/include/asm-generic/ioctl.h \
  /usr/include/x86_64-linux-gnu/bits/ioctl-types.h \
- /home/armelle/Documents/IMAC/Projet\ Snake\ S1/src/structures.cpp
+ /home/armelle/Documents/GitHub/Projet-Snake/src/structures.cpp

@@ -1,8 +1,8 @@
 [
 {
-  "directory": "/home/armelle/Documents/IMAC/Projet Snake S1/build",
-  "command": "/usr/bin/g++  -I\"/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src/include/terminal_ctrl\" -g -std=gnu++20 -o CMakeFiles/snake.dir/src/main.cpp.o -c \"/home/armelle/Documents/IMAC/Projet Snake S1/src/main.cpp\"",
-  "file": "/home/armelle/Documents/IMAC/Projet Snake S1/src/main.cpp",
+  "directory": "/home/armelle/Documents/GitHub/Projet-Snake/build",
+  "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/main.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/main.cpp",
+  "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/main.cpp",
   "output": "CMakeFiles/snake.dir/src/main.cpp.o"
 }
 ]

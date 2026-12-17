@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/g++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I"/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src/include/terminal_ctrl"
+CXX_INCLUDES = -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl
 
 CXX_FLAGS = -g -std=gnu++20
 

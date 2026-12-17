@@ -28,8 +28,8 @@ set_property(GLOBAL PROPERTY _CMAKE_FindGit_GIT_EXECUTABLE_VERSION
 include(ExternalProject)
 ExternalProject_Add(terminal_ctrl-populate
                      "UPDATE_DISCONNECTED" "False" "GIT_REPOSITORY" "https://github.com/dsmtE/terminal_ctrl" "EXTERNALPROJECT_INTERNAL_ARGUMENT_SEPARATOR" "GIT_TAG" "a911d289c86f812f02de5e16b4d39992b1d117cd"
-                    SOURCE_DIR          "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src"
-                    BINARY_DIR          "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-build"
+                    SOURCE_DIR          "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src"
+                    BINARY_DIR          "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""

@@ -55,7 +55,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1/build"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake/build"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -155,10 +155,10 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "No help, variable specified on the command line."
+					"value" : "CXX compiler"
 				}
 			],
-			"type" : "FILEPATH",
+			"type" : "STRING",
 			"value" : "/usr/bin/g++"
 		},
 		{
@@ -427,7 +427,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1/build/CMakeFiles/pkgRedirects"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -487,7 +487,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake"
 		},
 		{
 			"name" : "CMAKE_INSTALL_PREFIX",
@@ -1099,7 +1099,7 @@
 				}
 			],
 			"type" : "PATH",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps"
 		},
 		{
 			"name" : "FETCHCONTENT_FULLY_DISCONNECTED",
@@ -1187,7 +1187,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1/build"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake/build"
 		},
 		{
 			"name" : "Snake_IS_TOP_LEVEL",
@@ -1211,7 +1211,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake"
 		},
 		{
 			"name" : "TERMINAL_CTRL_BUILD_TESTING",
@@ -1247,7 +1247,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-build"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-build"
 		},
 		{
 			"name" : "terminal_ctrl_IS_TOP_LEVEL",
@@ -1271,7 +1271,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-src"
+			"value" : "/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src"
 		}
 	],
 	"kind" : "cache",

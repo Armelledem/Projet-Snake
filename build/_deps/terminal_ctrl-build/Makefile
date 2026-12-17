@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/armelle/Documents/IMAC/Projet Snake S1"
+CMAKE_SOURCE_DIR = /home/armelle/Documents/GitHub/Projet-Snake
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/armelle/Documents/IMAC/Projet Snake S1/build"
+CMAKE_BINARY_DIR = /home/armelle/Documents/GitHub/Projet-Snake/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,14 +87,14 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/armelle/Documents/IMAC/Projet Snake S1/build/CMakeFiles" "/home/armelle/Documents/IMAC/Projet Snake S1/build/_deps/terminal_ctrl-build//CMakeFiles/progress.marks"
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/armelle/Documents/IMAC/Projet Snake S1/build/CMakeFiles" 0
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles /home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-build//CMakeFiles/progress.marks
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/clean
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/clean
 .PHONY : clean
 
 # The main clean target
@@ -103,17 +103,17 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/preinstall
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/preinstall
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/terminal_ctrl-build/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Help Target
@@ -135,6 +135,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd "/home/armelle/Documents/IMAC/Projet Snake S1/build" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/armelle/Documents/GitHub/Projet-Snake/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 
