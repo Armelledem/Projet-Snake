@@ -1,1 +1,1 @@
-/usr/bin/g++ -g CMakeFiles/snake.dir/src/main.cpp.o CMakeFiles/snake.dir/src/plateau.cpp.o CMakeFiles/snake.dir/src/snake.cpp.o CMakeFiles/snake.dir/src/jeu.cpp.o -o snake 
+/usr/bin/g++ -g CMakeFiles/snake.dir/src/main.cpp.o CMakeFiles/snake.dir/src/plateau.cpp.o CMakeFiles/snake.dir/src/snake.cpp.o CMakeFiles/snake.dir/src/jeu.cpp.o CMakeFiles/snake.dir/src/amelioration.cpp.o -o snake 

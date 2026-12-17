@@ -18,6 +18,7 @@ add_executable(snake
     src/plateau.cpp
     src/snake.cpp
     src/jeu.cpp
+    src/amelioration.cpp
 )
 target_compile_features(snake PRIVATE cxx_std_20)
 

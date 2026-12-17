@@ -129,6 +129,30 @@ snake/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/build
 .PHONY : snake/fast
 
+src/amelioration.o: src/amelioration.cpp.o
+.PHONY : src/amelioration.o
+
+# target to build an object file
+src/amelioration.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/amelioration.cpp.o
+.PHONY : src/amelioration.cpp.o
+
+src/amelioration.i: src/amelioration.cpp.i
+.PHONY : src/amelioration.i
+
+# target to preprocess a source file
+src/amelioration.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/amelioration.cpp.i
+.PHONY : src/amelioration.cpp.i
+
+src/amelioration.s: src/amelioration.cpp.s
+.PHONY : src/amelioration.s
+
+# target to generate assembly for a file
+src/amelioration.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/amelioration.cpp.s
+.PHONY : src/amelioration.cpp.s
+
 src/jeu.o: src/jeu.cpp.o
 .PHONY : src/jeu.o
 
@@ -234,6 +258,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... snake"
+	@echo "... src/amelioration.o"
+	@echo "... src/amelioration.i"
+	@echo "... src/amelioration.s"
 	@echo "... src/jeu.o"
 	@echo "... src/jeu.i"
 	@echo "... src/jeu.s"

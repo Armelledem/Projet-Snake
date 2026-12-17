@@ -9,6 +9,7 @@
 #include "snake.hpp"
 #include "plateau.hpp"
 #include "jeu.hpp"
+#include "amelioration.hpp"
 
 #include <iostream>
 #include <limits>
@@ -30,7 +31,7 @@ plateau choisir_plateau()
         if (!(std::cin >> choix))
         {
             if (std::cin.eof())      // entrée fermée : on évite la boucle infinie
-                return plateau { 15, 15 };
+                return { 15, 15 };
             std::cin.clear();
             choix = 0;
         }
@@ -40,9 +41,9 @@ plateau choisir_plateau()
 
     switch (choix)
     {
-        case 1:  return plateau { 15, 15 };
-        case 2:  return plateau { 20, 20 };
-        default: return plateau { 30, 20 };
+        case 1:  return { 15, 15 };
+        case 2:  return { 20, 20 };
+        default: return { 30, 20 };
     }
 }
 
@@ -61,6 +62,8 @@ int main()
     snake s;
     position n = nourriture_aleatoire(p, s);
 
+    position e = {.x = 8, .y =8}; //ennemi de l'amélioration
+
     // Premier affichage (après le clear_screen)
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
@@ -68,14 +71,18 @@ int main()
     init_snake(s);
     afficher_nourriture(n);
     afficher_score(s, p);
+    afficher_ennemi(e);
     terminal_ctrl::set_cursor_position(1, p.height + 3);
     std::cout << "Fleches pour bouger, Echap pour quitter" << std::flush;
 
     bool running {true};
     bool perdu {false};
 
+    int frame = 0;
+
     while (running)
     {
+        
         changer_direction(s, running);
 
         if (running)
@@ -90,7 +97,20 @@ int main()
                 init_snake(s);
                 afficher_score(s, p);
             }
+            /// ########## CODE ENNEMI ##########
+            //deplacer_ennemi_aleatoire(e, p, n); //version 1 de l'amélioration
+            if (++frame % 3 == 0) // ralenti l'ennemi
+                deplacer_ennemi_poursuite (e, s, n); //version 2 de l'amélioration
+            afficher_ennemi (e);
+
+            if (s.tete.x == e.x && s.tete.y == e.y)
+            {
+                running = false;
+                perdu = true;
+            }
+            /// ########## CODE ENNEMI ##########
         }
+        
 
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
@@ -100,6 +120,7 @@ int main()
 
     // On ne efface pas l'écran, pour que le résultat reste visible
     terminal_ctrl::set_cursor_position(1, p.height + 5);
+
     if (perdu)
         std::cout << "Game Over ! Score final : " << s.score << std::endl;
 }

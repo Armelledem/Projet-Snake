@@ -22,5 +22,11 @@
   "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/jeu.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp",
   "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp",
   "output": "CMakeFiles/snake.dir/src/jeu.cpp.o"
+},
+{
+  "directory": "/home/armelle/Documents/GitHub/Projet-Snake/build",
+  "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/amelioration.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/amelioration.cpp",
+  "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/amelioration.cpp",
+  "output": "CMakeFiles/snake.dir/src/amelioration.cpp.o"
 }
 ]
