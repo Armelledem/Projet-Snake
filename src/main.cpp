@@ -30,12 +30,11 @@ plateau choisir_plateau()
         std::cout << "Votre choix (1, 2 ou 3) : " << std::flush;
         if (!(std::cin >> choix))
         {
-            if (std::cin.eof())      // entrée fermée : on évite la boucle infinie
+            if (std::cin.eof())      
                 return { 15, 15 };
             std::cin.clear();
             choix = 0;
         }
-        // Dans tous les cas, on jette le reste de la ligne (ex. "2abc")
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
 

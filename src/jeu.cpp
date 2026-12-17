@@ -1,5 +1,4 @@
 #include "jeu.hpp"
-#include <cstdlib>
 #include <optional>
 #include <terminal_ctrl.hpp>
 

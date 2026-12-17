@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include "plateau.hpp"
 #include "snake.hpp"
 #include "position.hpp"
