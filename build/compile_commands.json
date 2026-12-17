@@ -4,5 +4,23 @@
   "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/main.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/main.cpp",
   "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/main.cpp",
   "output": "CMakeFiles/snake.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/armelle/Documents/GitHub/Projet-Snake/build",
+  "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/plateau.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp",
+  "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp",
+  "output": "CMakeFiles/snake.dir/src/plateau.cpp.o"
+},
+{
+  "directory": "/home/armelle/Documents/GitHub/Projet-Snake/build",
+  "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/snake.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/snake.cpp",
+  "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/snake.cpp",
+  "output": "CMakeFiles/snake.dir/src/snake.cpp.o"
+},
+{
+  "directory": "/home/armelle/Documents/GitHub/Projet-Snake/build",
+  "command": "/usr/bin/g++  -I/home/armelle/Documents/GitHub/Projet-Snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -o CMakeFiles/snake.dir/src/jeu.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp",
+  "file": "/home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp",
+  "output": "CMakeFiles/snake.dir/src/jeu.cpp.o"
 }
 ]

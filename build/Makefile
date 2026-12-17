@@ -129,6 +129,30 @@ snake/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/build
 .PHONY : snake/fast
 
+src/jeu.o: src/jeu.cpp.o
+.PHONY : src/jeu.o
+
+# target to build an object file
+src/jeu.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/jeu.cpp.o
+.PHONY : src/jeu.cpp.o
+
+src/jeu.i: src/jeu.cpp.i
+.PHONY : src/jeu.i
+
+# target to preprocess a source file
+src/jeu.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/jeu.cpp.i
+.PHONY : src/jeu.cpp.i
+
+src/jeu.s: src/jeu.cpp.s
+.PHONY : src/jeu.s
+
+# target to generate assembly for a file
+src/jeu.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/jeu.cpp.s
+.PHONY : src/jeu.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -153,6 +177,54 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/plateau.o: src/plateau.cpp.o
+.PHONY : src/plateau.o
+
+# target to build an object file
+src/plateau.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/plateau.cpp.o
+.PHONY : src/plateau.cpp.o
+
+src/plateau.i: src/plateau.cpp.i
+.PHONY : src/plateau.i
+
+# target to preprocess a source file
+src/plateau.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/plateau.cpp.i
+.PHONY : src/plateau.cpp.i
+
+src/plateau.s: src/plateau.cpp.s
+.PHONY : src/plateau.s
+
+# target to generate assembly for a file
+src/plateau.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/plateau.cpp.s
+.PHONY : src/plateau.cpp.s
+
+src/snake.o: src/snake.cpp.o
+.PHONY : src/snake.o
+
+# target to build an object file
+src/snake.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/snake.cpp.o
+.PHONY : src/snake.cpp.o
+
+src/snake.i: src/snake.cpp.i
+.PHONY : src/snake.i
+
+# target to preprocess a source file
+src/snake.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/snake.cpp.i
+.PHONY : src/snake.cpp.i
+
+src/snake.s: src/snake.cpp.s
+.PHONY : src/snake.s
+
+# target to generate assembly for a file
+src/snake.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/snake.dir/build.make CMakeFiles/snake.dir/src/snake.cpp.s
+.PHONY : src/snake.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -162,9 +234,18 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... snake"
+	@echo "... src/jeu.o"
+	@echo "... src/jeu.i"
+	@echo "... src/jeu.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/plateau.o"
+	@echo "... src/plateau.i"
+	@echo "... src/plateau.s"
+	@echo "... src/snake.o"
+	@echo "... src/snake.i"
+	@echo "... src/snake.s"
 .PHONY : help
 
 

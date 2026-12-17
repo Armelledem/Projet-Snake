@@ -83,17 +83,65 @@ CMakeFiles/snake.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/snake.dir/src/main.cpp.s"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/armelle/Documents/GitHub/Projet-Snake/src/main.cpp -o CMakeFiles/snake.dir/src/main.cpp.s
 
+CMakeFiles/snake.dir/src/plateau.cpp.o: CMakeFiles/snake.dir/flags.make
+CMakeFiles/snake.dir/src/plateau.cpp.o: /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp
+CMakeFiles/snake.dir/src/plateau.cpp.o: CMakeFiles/snake.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/snake.dir/src/plateau.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/snake.dir/src/plateau.cpp.o -MF CMakeFiles/snake.dir/src/plateau.cpp.o.d -o CMakeFiles/snake.dir/src/plateau.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp
+
+CMakeFiles/snake.dir/src/plateau.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/snake.dir/src/plateau.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp > CMakeFiles/snake.dir/src/plateau.cpp.i
+
+CMakeFiles/snake.dir/src/plateau.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/snake.dir/src/plateau.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.cpp -o CMakeFiles/snake.dir/src/plateau.cpp.s
+
+CMakeFiles/snake.dir/src/snake.cpp.o: CMakeFiles/snake.dir/flags.make
+CMakeFiles/snake.dir/src/snake.cpp.o: /home/armelle/Documents/GitHub/Projet-Snake/src/snake.cpp
+CMakeFiles/snake.dir/src/snake.cpp.o: CMakeFiles/snake.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/snake.dir/src/snake.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/snake.dir/src/snake.cpp.o -MF CMakeFiles/snake.dir/src/snake.cpp.o.d -o CMakeFiles/snake.dir/src/snake.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/snake.cpp
+
+CMakeFiles/snake.dir/src/snake.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/snake.dir/src/snake.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/armelle/Documents/GitHub/Projet-Snake/src/snake.cpp > CMakeFiles/snake.dir/src/snake.cpp.i
+
+CMakeFiles/snake.dir/src/snake.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/snake.dir/src/snake.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/armelle/Documents/GitHub/Projet-Snake/src/snake.cpp -o CMakeFiles/snake.dir/src/snake.cpp.s
+
+CMakeFiles/snake.dir/src/jeu.cpp.o: CMakeFiles/snake.dir/flags.make
+CMakeFiles/snake.dir/src/jeu.cpp.o: /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp
+CMakeFiles/snake.dir/src/jeu.cpp.o: CMakeFiles/snake.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/snake.dir/src/jeu.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/snake.dir/src/jeu.cpp.o -MF CMakeFiles/snake.dir/src/jeu.cpp.o.d -o CMakeFiles/snake.dir/src/jeu.cpp.o -c /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp
+
+CMakeFiles/snake.dir/src/jeu.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/snake.dir/src/jeu.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp > CMakeFiles/snake.dir/src/jeu.cpp.i
+
+CMakeFiles/snake.dir/src/jeu.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/snake.dir/src/jeu.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.cpp -o CMakeFiles/snake.dir/src/jeu.cpp.s
+
 # Object files for target snake
 snake_OBJECTS = \
-"CMakeFiles/snake.dir/src/main.cpp.o"
+"CMakeFiles/snake.dir/src/main.cpp.o" \
+"CMakeFiles/snake.dir/src/plateau.cpp.o" \
+"CMakeFiles/snake.dir/src/snake.cpp.o" \
+"CMakeFiles/snake.dir/src/jeu.cpp.o"
 
 # External object files for target snake
 snake_EXTERNAL_OBJECTS =
 
 snake: CMakeFiles/snake.dir/src/main.cpp.o
+snake: CMakeFiles/snake.dir/src/plateau.cpp.o
+snake: CMakeFiles/snake.dir/src/snake.cpp.o
+snake: CMakeFiles/snake.dir/src/jeu.cpp.o
 snake: CMakeFiles/snake.dir/build.make
 snake: CMakeFiles/snake.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable snake"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/armelle/Documents/GitHub/Projet-Snake/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable snake"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/snake.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

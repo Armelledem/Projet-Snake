@@ -242,4 +242,7 @@ CMakeFiles/snake.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/asm/ioctl.h \
  /usr/include/asm-generic/ioctl.h \
  /usr/include/x86_64-linux-gnu/bits/ioctl-types.h \
- /home/armelle/Documents/GitHub/Projet-Snake/src/structures.cpp
+ /home/armelle/Documents/GitHub/Projet-Snake/src/position.hpp \
+ /home/armelle/Documents/GitHub/Projet-Snake/src/snake.hpp \
+ /home/armelle/Documents/GitHub/Projet-Snake/src/plateau.hpp \
+ /home/armelle/Documents/GitHub/Projet-Snake/src/jeu.hpp
